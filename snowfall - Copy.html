@@ -37,7 +37,7 @@
       cursor: pointer;
     }
 
-    /* Snow Canvas সব কিছুর ওপরে থাকবে কিন্তু ক্লিক ব্লক করবে না */
+    /* Snow Canvas  */
     #snowCanvas {
       position: fixed;
       top: 0;
@@ -66,9 +66,9 @@
     let groundOpacity = 1;
     let isMelting = false;
     const MAX_PILE_HEIGHT = 28;
-    const FLAKE_COUNT = 50;           // একসাথে স্ক্রিনে সর্বাধিক স্নো ফ্লেক সংখ্যা
-    const FLAKE_OPACITY = 0.5;       // পড়ন্ত স্নো-এর অপাসিটি (0.1 থেকে 1.0)
-    const MAX_GROUND_OPACITY = 0.38; // নিচে জমা বরফের সর্বোচ্চ অপাসিটি
+    const FLAKE_COUNT = 50;           // total snow flake number on screen
+    const FLAKE_OPACITY = 0.5;       // faling snow flake opacity (0.1 to 1.0)
+    const MAX_GROUND_OPACITY = 0.38; // ground ice opacity
 
     window.addEventListener("resize", () => {
       width = canvas.width = window.innerWidth;
@@ -78,13 +78,14 @@
       isMelting = false;
     });
 
-    // পেজ লোডের সময় সব স্নো স্ক্রিনের ওপরে থাকবে (isInitialLoad = true)
+    // During page load, all the snow will be on top of the screen (isInitialLoad = true)
     const flakes = Array.from({ length: FLAKE_COUNT }, () => createFlake(true));
 
     function createFlake(isInitialLoad = false) {
       return {
         x: Math.random() * width,
-        // শুরুতে ওপরের অদৃশ্য অংশে (-15 থেকে -height) ছড়িয়ে থাকবে যাতে একসাথে না পড়ে ধীরে ধীরে ওপর থেকে নামে
+        // Initially, it will be spread out in the invisible area above (from -15 to -height)--
+        //--so that it doesn't all fall at once, but instead descends gradually from above.
         y: isInitialLoad ? -(Math.random() * height + 15) : -15,
         size: Math.random() * 4 + 3.5,
         speedY: Math.random() * 1.2 + 0.6,
@@ -156,7 +157,7 @@
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         
-        // স্ক্রিনে প্রবেশ করলেই কেবল ড্র করবে
+        // it will draw only once it enter the screen
         if (f.y > -20) {
           drawSnowflake(f);
         }
